@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Verification</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+        }
+
+        .verification-container {
+            background-color: #fff;
+            padding: 30px;
+            margin: 0 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .icon.success {
+            color: #2ecc71;
+        }
+
+        .icon.error {
+            color: #e74c3c;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin: 0;
+            color: #333;
+        }
+
+        p {
+            color: #777;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+
+        .redirect-button {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #2ecc71;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .redirect-button:hover {
+            background-color: #27ae60;
+        }
+
+        .redirect-button.error {
+            background-color: #e74c3c;
+        }
+
+        .redirect-button.error:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <div class="verification-container">
+        {{#if success}}
+            <div class="icon success">✔</div>
+            <h1>Email Verified</h1>
+        {{else}}
+            <div class="icon error">✖</div>
+            <h1>Verification Failed</h1>
+        {{/if}}
+        
+        <p>{{message}}</p>
+        
+        <a href="{{frontendUrl}}" class="redirect-button {{#unless success}}error{{/unless}}">
+            Go to Login page
+        </a>
+    </div>
+</body>
+</html>

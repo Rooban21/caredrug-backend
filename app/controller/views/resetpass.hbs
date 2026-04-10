@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            padding: 20px;
+            width: 300px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #ea1e63;
+            font-size: 24px;
+            margin: 0 0 10px 0;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #666666;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #333333;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: calc(100% - 20px);
+            padding: 8px 10px;
+            margin-bottom: 15px;
+            border: 1px solid #cccccc;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #ea1e63;
+            border: none;
+            border-radius: 3px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #dd4e7e;
+        }
+    </style>
+    <title>Forgot your password?</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Forgot your password?</h2>
+        <p class="subtitle">Let us help you</p>
+        <form id="resetPasswordForm">
+            <label for="newPassword">New password:</label>
+            <input type="password" id="newPassword" name="newPassword" required>
+
+            <label for="verifyPassword">Verify password:</label>
+            <input type="password" id="verifyPassword" name="verifyPassword" required>
+
+            <button type="submit">Change password</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('resetPasswordForm').addEventListener('submit', async function (event) {
+            event.preventDefault(); // Prevent the default form submission
+
+            // Get values from the form
+            const newPassword = document.getElementById('newPassword').value;
+            const verifyPassword = document.getElementById('verifyPassword').value;
+
+        const strongPassword = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+
+            // Basic client-side validation
+            if (newPassword !== verifyPassword) {
+                alert('Passwords do not match.');
+                return;
+            }
+
+             // Check if the password is strong
+        if (!strongPassword.test(newPassword)) {
+            alert('Password must be at least 8 characters long, contain one uppercase letter, one lowercase letter, one digit, and one special character.');
+            return;
+        }
+
+            // Extract the token from the URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const token = urlParams.get('token');
+
+            console.log('Token:', token);
+
+
+            if (!token) {
+                alert('Invalid or missing token.');
+                return;
+            }
+
+            // Prepare the data to send
+            const data = {
+                password : newPassword
+            };
+
+            try {
+                // Call the endpoint with the data
+                const response = await fetch('/api/user/resetPassword', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `${token}` // Add the token in the Authorization header
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                // Handle response
+                const result = await response.json();
+            console.log("Response from endpoint:", result);
+
+
+                if (response.ok) {
+                    alert('Password changed successfully!');
+                  document.getElementById('resetPasswordForm').reset();
+
+                } else {
+                    alert(`Error: ${result.message}`);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('An error occurred while changing the password.');
+            }
+        });
+    </script>
+</body>
+</html>
